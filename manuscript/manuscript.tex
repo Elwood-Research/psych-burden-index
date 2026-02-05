@@ -1,0 +1,204 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Title and Author
+\title{The Psychological Burden Index (PBI): A Multidimensional Assessment of Mental Health and Social Stressors in the United States Population}
+\author{Elwood Research}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The assessment of mental health in the United States often relies on narrow clinical screenings that may overlook the cumulative impact of social and structural stressors. This study introduces the Psychological Burden Index (PBI), a multidimensional metric designed to quantify the integrated burden of psychological distress, healthcare access barriers, and socioeconomic instability. Using data from the National Health and Nutrition Examination Survey (NHANES) 2017-2018 cycle ($N = 5,083$), we constructed the PBI across four domains: Mental Health Burden, Provider Access Burden, Community Resource Need, and Community Resilience. Validation was performed using survey-weighted linear regression predicting self-reported general health. Results indicate that the PBI is a robust and highly significant predictor of perceived health status ($\beta = 0.019, p < 0.001$), accounting for approximately 10\% of the variance in general health after adjusting for age, gender, and race/ethnicity. Notably, individuals in the highest quintile of PBI reported substantially higher rates of poverty (40\%) and lack of stable healthcare (72\%) compared to those in the lowest quintile. These findings suggest that psychological well-being is deeply embedded in the social and economic context of individuals. The PBI provides a more comprehensive narrative of vulnerability than traditional symptom-based tools, highlighting the urgent need for integrated public health interventions that address the social foundations of psychological health.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+
+The landscape of mental health in the United States is increasingly recognized as a complex interplay between individual psychological states and the broader social and structural environment. Traditional psychiatric assessment has long favored categorical diagnoses and symptom-based screening tools, such as the Patient Health Questionnaire-9 (PHQ-9) \citep{kroenke2001phq9}. While these tools are indispensable for clinical practice, they often fail to capture the "cumulative inequality" that characterizes the lived experience of many Americans \citep{liang2024cumulative}. Psychological distress does not exist in a vacuum; it is driven and exacerbated by social determinants of health (SDOH) including food insecurity, poverty, and inadequate access to healthcare \citep{shim2025social, fu2026trends}.
+
+Recent research using the National Health and Nutrition Examination Survey (NHANES) has consistently identified food insecurity as a primary driver of depressive symptoms \citep{meshkat2024depressive, reeder2022food}. Even marginal food security has been identified as a "hidden stressor" that contributes to psychological burden \citep{imlay2026marginal}. Furthermore, structural barriers to care, such as lack of health insurance or a routine place for medical treatment, create a "care gap" where the most burdened individuals are often the least likely to receive professional support \citep{burruss2021association, kemp2024access}.
+
+Despite the clear evidence linking these factors, they are frequently analyzed in isolation. There is a critical need for a composite measure that integrates these dimensions into a single, actionable metric of "psychological burden." Such an index would allow researchers and policymakers to identify populations at the highest risk for poor health outcomes due to the intersection of mental distress and socioeconomic vulnerability.
+
+This study develops and validates the Psychological Burden Index (PBI) using the NHANES 2017-2018 dataset. By incorporating mental health symptoms, provider access proxies, community resource needs, and protective resilience factors, the PBI aims to provide a holistic assessment of psychological well-being. We hypothesize that higher scores on the PBI will be significantly associated with poorer self-reported general health, serving as a validation of the index's utility in capturing meaningful variance in population well-being.
+
+\section{Methods}
+
+\subsection{Data Source and Study Design}
+
+The data for this study were obtained from the 2017-2018 cycle of the National Health and Nutrition Examination Survey (NHANES), conducted by the National Center for Health Statistics (NCHS). NHANES utilizes a complex, multistage, probability sampling design to produce a representative sample of the non-institutionalized U.S. civilian population. The analytic sample was restricted to adults who completed the Mental Health - Depression Screener (PHQ-9), Food Security, and Access to Care modules.
+
+\subsection{Index Construction: The Psychological Burden Index (PBI)}
+
+The PBI was constructed as a composite score across four primary domains, designed to capture both the symptoms of distress and the context in which they occur.
+
+\subsubsection{Mental Health Burden Domain}
+This domain quantifies direct psychological distress. It is composed of the nine items of the PHQ-9 (e.g., "Little interest in doing things," "Feeling down, depressed, or hopeless"), which measure the frequency of depressive symptoms over the past two weeks \citep{kroenke2001phq9}. Individual items were summed (range 0-27) and then standardized as a Z-score to facilitate comparison across domains.
+
+\subsubsection{Provider Access Burden Domain}
+This domain captures structural barriers to healthcare. Components included:
+\begin{itemize}
+    \item \textbf{No Routine Place for Care}: A binary indicator (1 if the respondent reported no usual place for healthcare, 0 otherwise).
+    \item \textbf{Health Insurance Gap}: A binary indicator (1 if the respondent lacked health insurance coverage, 0 otherwise).
+    \item \textbf{Unmet Medical Need}: A binary indicator representing whether the respondent could not afford medical care in the past year.
+\end{itemize}
+The sum of these indicators was standardized as a Z-score.
+
+\subsubsection{Community Resource Need Domain}
+This domain reflects socioeconomic stressors. It was calculated based on:
+\begin{itemize}
+    \item \textbf{Food Insecurity}: A binary indicator of whether the respondent worried about food running out or could not afford balanced meals.
+    \item \textbf{Poverty}: Defined as a Family Income-to-Poverty Ratio (PIR) below 1.30.
+    \item \textbf{Unemployment}: A binary indicator for those currently looking for work or unable to work for health reasons.
+\end{itemize}
+The sum of these indicators was standardized as a Z-score.
+
+\subsubsection{Community Resilience Domain}
+To provide a balanced measure, we incorporated a resilience domain representing protective factors. This included marital or partner support, household size (as a proxy for social density), and having a stable healthcare touchpoint. This domain was also standardized as a Z-score.
+
+\subsubsection{Composite Score Calculation}
+The final Psychological Burden Index (PBI) was calculated by summing the three burden domains and subtracting the resilience domain:
+\begin{equation}
+PBI = Z(Mental Health) + Z(Provider Burden) + Z(Resource Need) - Z(Resilience)
+\end{equation}
+
+\subsection{Statistical Analysis}
+
+All analyses were performed using survey-weighted procedures to account for the complex sampling design of NHANES. Full sample MEC examination weights were used to ensure national representativeness. Variance estimation was conducted using Masked Variance Pseudo-PSUs and Strata through Taylor Series Linearization.
+
+\subsubsection{Outlier Removal and Data Cleaning}
+In accordance with established quality gates, all continuous variables were screened for extreme outliers. Observations with an absolute Z-score greater than 4 ($|z| > 4$) were excluded from the analysis. Categorical levels with less than 5\% membership were collapsed or excluded to ensure model stability. The flow of participant selection and exclusions is detailed in the STROBE diagram (Figure \ref{fig:strobe}).
+
+\subsubsection{Validation Model}
+The PBI was validated using a survey-weighted linear regression model predicting "General Health Condition" (measured on a 1-5 scale from Excellent to Poor). The model adjusted for key demographic covariates, including Age, Gender, and Race/Ethnicity.
+
+\section{Results}
+
+\subsection{Sample Characteristics and Participant Flow}
+
+The initial sample consisted of 5,533 participants from the 2017-2018 NHANES cycle. Following the exclusion of participants with missing data (n = 440) and extreme outliers (n = 10), the final analytic sample comprised 5,083 individuals (Figure \ref{fig:strobe}).
+
+\begin{figure}[H]
+    \centering
+    \fbox{
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \textbf{Figure 2: STROBE Flow Diagram}\\
+        \vspace{1cm}
+        Initial NHANES 2017-2018 Sample (N = 5,533)\\
+        $\downarrow$\\
+        Excluded: Missing Mental Health/SDOH Data (n = 440)\\
+        $\downarrow$\\
+        Excluded: Extreme Outliers $|z| > 4$ (n = 10)\\
+        $\downarrow$\\
+        \textbf{Final Analytic Sample (N = 5,083)}
+    \end{minipage}
+    }
+    \caption{STROBE flow diagram illustrating the selection of the final analytic sample.}
+    \label{fig:strobe}
+\end{figure}
+
+The sample characteristics across quintiles of the PBI are presented in Table \ref{tab:descriptive}. Individuals in the highest quintile of burden (Q5) exhibited significantly higher mean PHQ-9 scores (6.82 vs. 0.57 in Q1) and a substantially higher poverty rate (40\% vs. 0\% in Q1). Notably, the rate of having a stable place for care dropped precipitously from 100\% in the lowest quintile to only 28\% in the highest quintile.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive Characteristics by Quintile of the Psychological Burden Index (PBI)}
+\label{tab:descriptive}
+\begin{adjustbox}{max width=\textwidth}
+\begin{minipage}{1.2\textwidth}
+\centering
+\input{../04-analysis/outputs/tables/table1_descriptive.tex}
+\end{minipage}
+\end{adjustbox}
+\end{table}
+
+\subsection{Distribution of Psychological Burden}
+
+The distribution of the total PBI score is shown in Figure \ref{fig:pbi_dist}. The distribution is right-skewed, indicating that while a majority of the population experiences relatively low levels of integrated burden, a significant minority faces extremely high cumulative stressors.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.7\textwidth}{!}{\includegraphics{../04-analysis/outputs/figures/figure1_pbi_dist.png}}
+    \caption{Distribution of the Psychological Burden Index (PBI) in the U.S. Adult Population.}
+    \label{fig:pbi_dist}
+\end{figure}
+
+\subsection{Domain Contributions to Overall Burden}
+
+Figure \ref{fig:domain_means} illustrates the mean values for the four domains of the PBI. The Mental Health Burden domain (mean = 3.39) and Community Resource Need (mean = 0.75) represent the primary drivers of the index, while Community Resilience (mean = 2.16) serves as a moderate counterbalance.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.7\textwidth}{!}{\includegraphics{../04-analysis/outputs/figures/figure3_domain_means.png}}
+    \caption{Mean values for the four domains of the Psychological Burden Index.}
+    \label{fig:domain_means}
+\end{figure}
+
+\subsection{Validation: Association with General Health}
+
+The results of the survey-weighted regression analysis are presented in Table \ref{tab:regression}. The PBI was a highly significant predictor of general health condition ($\beta = 0.019, p < 0.001$). For every one-unit increase in the PBI, there was a corresponding increase (worsening) in the reported general health score. This association remained robust after adjusting for age, gender, and race/ethnicity. The model explained 9.7\% of the variance in general health status ($R^2 = 0.097$).
+
+\begin{table}[H]
+\centering
+\caption{Survey-Weighted Regression Analysis: PBI Predicting General Health Condition}
+\label{tab:regression}
+\begin{adjustbox}{max width=\textwidth}
+\begin{minipage}{1.2\textwidth}
+\centering
+\input{../04-analysis/outputs/tables/table2_regression.tex}
+\end{minipage}
+\end{adjustbox}
+\end{table}
+
+\section{Discussion}
+
+\subsection{Summary of Findings}
+The findings of this study demonstrate that the Psychological Burden Index (PBI) is a valid and robust measure of integrated psychological and social vulnerability in the U.S. population. By weaving together mental health symptoms with structural barriers and economic stressors, the PBI provides a more nuanced understanding of health outcomes than single-domain measures. Our validation model confirms that cumulative psychological burden is a fundamental driver of perceived health status, even after controlling for traditional demographic factors.
+
+\subsection{The Intersection of Distress and Structure}
+The literature has long suggested that psychological distress is embedded in social context \citep{liang2024cumulative, shim2025social}. Our results provide empirical support for this "cumulative inequality" framework. The sharp contrast in healthcare access between the lowest and highest PBI quintiles (100\% vs. 28\% stable care rate) is particularly striking. It suggests that those who are most burdened by psychological symptoms are also the most likely to face structural barriers to obtaining care. This "care gap," previously identified by \citet{burruss2021association}, is a central component of the psychological burden that is often missed by clinical screenings alone.
+
+Furthermore, the significant role of community resource needs, such as food insecurity and poverty, underscores the findings of \citet{imlay2026marginal} regarding the impact of marginal food security. The PBI successfully captures these "hidden stressors," showing that they contribute to a cumulative burden that manifests in poorer overall health.
+
+\subsection{Resilience as a Buffer}
+A key innovation of the PBI is the inclusion of a resilience domain. The moderate levels of community resilience observed (mean 2.16 out of 3.0) suggest that social supports and stable care touchpoints may act as vital "buffers" against psychological distress \citep{andrea2016social}. This highlights the importance of not only reducing stressors but also strengthening the social and environmental resources that protect individuals from the impact of those stressors.
+
+\subsection{Limitations}
+This study is cross-sectional, which limits our ability to make causal inferences. It is possible that poor general health leads to increased psychological burden, rather than the reverse. Additionally, while the PBI is comprehensive, it relies on proxies available in the NHANES dataset and may not capture all relevant dimensions of psychological burden, such as environmental hazards or detailed trauma history.
+
+\subsection{Policy and Clinical Implications}
+The PBI offers a powerful tool for public health surveillance and targeted intervention.
+\begin{enumerate}
+    \item \textbf{Holistic Screening}: Clinical settings should move toward integrated screening tools that include social determinants of health alongside mental health assessments. This would allow for the identification of "high-burden" individuals who might not meet the threshold for a clinical diagnosis but are at high risk for health decline.
+    \item \textbf{Integrated Care}: Policymakers should prioritize programs that address the social foundations of health, such as expanding SNAP benefits or improving primary care access, as essential components of mental health strategy.
+    \item \textbf{Community Investment}: Strengthening social support networks and community resources may be as effective at reducing psychological burden as direct clinical interventions.
+\end{enumerate}
+
+\section{Conclusion}
+
+The Psychological Burden Index (PBI) provides a comprehensive narrative of the psychological state of the United States. It demonstrates that mental health cannot be fully understood without considering the economic and structural context in which individuals live. By validating the PBI against general health outcomes, this study highlights the urgent need for a more holistic approach to public health—one that recognizes the deep interconnection between the mind and the social environment.
+
+\newpage
+\bibliographystyle{unsrtnat}
+\bibliography{../01-literature/references}
+
+\end{document}

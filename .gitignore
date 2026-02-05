@@ -1,0 +1,27 @@
+# LaTeX artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data (should not be here anyway, but just in case)
+*.csv
+*.parquet
+*.h5
+
+# Keep the PDF
+!manuscript/manuscript.pdf
+!presentation/presentation.pdf
